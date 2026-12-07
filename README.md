@@ -23,21 +23,49 @@ runtime and tokenizer/generation implementation. It supports the official 187M a
 1.5B SISO dimensions, one-shot generation and `-cnv` chat (chat template from the model
 directory, same loop as the FIR graph models).
 
+## Install
+
+formers.n is a Nimble package. Installing it also installs the
+[nimformers-framework](https://github.com/bobbyshop-vui/nimformers-framework)
+package (a Nimble dependency), and the sources import it exactly as an
+application would after `nimble install nimformers`:
+
+```sh
+nimble install https://github.com/bobbyshop-vui/formers.n@#head
+formers-cli --models <dir> --detect-only      # installed into ~/.nimble/bin
+```
+
+From a checkout:
+
+```sh
+git clone https://github.com/bobbyshop-vui/formers.n
+cd formers.n
+nimble install          # installs nimformers, builds formers-cli and firlift
+# or, to build in place:
+make                    # needs nimformers installed (`nimble path nimformers`)
+```
+
+`make` resolves the framework with `nimble path nimformers` and passes the
+matching `--path` flags to Nim and to the BybyLang compiler, which it builds
+from the installed package (`build/bybylang`). Set `NIMFORMERS_DIR=<dir>` to
+use another directory with the same layout, for example a framework checkout.
+Tests that read downloaded models take their root from `FORMERS_MODELS_ROOT`
+(a directory containing `test/codestral/models` and so on).
+
 ## FIR (model-side IR)
 
 `--fir <file.fir>` makes the Mamba-3 resident path take its micro-kernel programs from a
 FIR file (`models/mamba3-1.5b/model.fir`) through a registry, instead of the built-in
 builders; output is identical. `--fir-check <file.fir>` resolves every kernel name and
-builds every micro program without loading weights. Details: [`docs/fir.md`](../../docs/fir.md)
-and [`models/FIR.md`](../../models/FIR.md). Tests: `make fir-test` (or `make formers-fir-test` at
-the repository root).
+builds every micro program without loading weights. Details: [`docs/fir.md`](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/docs/fir.md)
+and [`models/FIR.md`](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/models/FIR.md). Tests: `make fir-test`.
 
-`make formers-cli` builds the runner and `other/formers.n/firlift/firlift`.
+`make` builds the runner and `firlift/firlift`.
 `make firlift` rebuilds the lifter. `firlift --run` records a native run in memory
 and lifts the selected operations to `model.fir`. The resulting graph can use
-native session calls and raw VM programs. See [FIR from a core trace](../../docs/fir-script-lift.md).
+native session calls and raw VM programs. See [FIR from a core trace](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/docs/fir-script-lift.md).
 
-[Codestral FIR on Vulkan](../../docs/fir-script-lift.md#codestral-on-vulkan)
+[Codestral FIR on Vulkan](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/docs/fir-script-lift.md#codestral-on-vulkan)
 records a single prompt with merged LoRA. Replay opens the original `.nimq`
 and adapter, merges LoRA at startup and uses the graph's recorded prefill widths.
 Pass the lifted `model.fir` with `--fir`, its `config.json` with `--config`,
@@ -47,8 +75,9 @@ The [`fir-lift-test` target](Makefile) exercises the recorder and lifter on smal
 ## Layout
 
 ```
-other/formers.n/
-├── Makefile, nim.cfg            # AOT build; nim.cfg adds --path for the generated Nim
+formers.n/
+├── formers_n.nimble, Makefile   # install / build; the Makefile finds nimformers with `nimble path`
+├── nim.cfg                      # flags for the generated Nim
 ├── src/
 │   ├── formers_cli.bybylang     # entry: options -> detect -> router
 │   └── formers/
@@ -73,12 +102,11 @@ other/formers.n/
 ## Python API
 
 The standard-library Python 3.9+ `formers` package in [`python/`](python/) invokes
-`formers-cli`. From the repository root, build the CLI and put the package on the
-import path:
+`formers-cli`. Build the CLI and put the package on the import path:
 
 ```sh
-make formers-cli
-export PYTHONPATH="$PWD/other/formers.n/python${PYTHONPATH:+:$PYTHONPATH}"
+make
+export PYTHONPATH="$PWD/python${PYTHONPATH:+:$PYTHONPATH}"
 ```
 
 ```python
@@ -151,7 +179,7 @@ its native recording. `log_callback` receives the recorder and lifter output
 after the lift completes. Use `firlift_path=` to select an executable outside
 the CLI's `firlift/` directory. For interactive Codestral chat, use `native.chat()`.
 
-Run the wrapper tests with `cd other/formers.n/python && python3 -m unittest tests.test_formers`.
+Run the wrapper tests with `cd python && python3 -m unittest tests.test_formers`.
 They use a fake CLI and load no weights.
 
 ### OpenAI-compatible server
@@ -187,43 +215,43 @@ overwrote it).
 
 ## Benchmarks
 
-Intel Iris Plus 640 and Tesla T4 results per model: [DeepSeek Coder](../../test/deepseek-inference/benchmark.md) ·
-[Codestral Mamba](../../test/codestral/benchmark.md) · [Mamba-3](../../test/mamba3/benchmark.md) ·
-[GPT-2 125M via FIR](../../models/gpt2-125m/benchmark.md) · [TinyLlama](../../models/tinyllama/benchmark.md)
+Intel Iris Plus 640 and Tesla T4 results per model: [DeepSeek Coder](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/test/deepseek-inference/benchmark.md) ·
+[Codestral Mamba](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/test/codestral/benchmark.md) · [Mamba-3](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/test/mamba3/benchmark.md) ·
+[GPT-2 125M via FIR](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/models/gpt2-125m/benchmark.md) · [TinyLlama](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/models/tinyllama/benchmark.md)
 
 ## Usage
 
 ```bash
-make formers-cli            # builds formers-cli and firlift/firlift in other/formers.n
+make            # builds formers-cli and firlift/firlift
 make firlift                # builds only the lifter
-make formers-test           # detection test (no GPU, no weights loaded)
-make formers-fir-test       # FIR test (no GPU, no weights loaded)
-make formers-smoke          # tiny random Llama end to end on the GPU
+make test           # detection test (no GPU, no weights loaded)
+make fir-test       # FIR test (no GPU, no weights loaded)
+make smoke          # tiny random Llama end to end on the GPU
 ```
 
 ```bash
-other/formers.n/formers-cli --models test/deepseek-inference/models -p "Write quicksort in Python" -n 128
-other/formers.n/formers-cli --models test/codestral/models -p "Hello" -n 60 --temp 0.7
-other/formers.n/formers-cli --models test/codestral/models --no-lora -p "Hello"
+./formers-cli --models test/deepseek-inference/models -p "Write quicksort in Python" -n 128
+./formers-cli --models test/codestral/models -p "Hello" -n 60 --temp 0.7
+./formers-cli --models test/codestral/models --no-lora -p "Hello"
 # Mamba-3 187M + gated LoRA (one-shot; add -cnv for chat)
-other/formers.n/formers-cli --models test/mamba3/models -m test/mamba3/models/mamba3_siso_187m.nimq --config test/mamba3/models/mamba3-siso-187m/config.json --tokenizer test/mamba3/models/mamba3-siso-187m --lora test/mamba3/models/runs/mamba3-siso-187m-gated/lora.bin -p 'Write a Python function to check if a string is a palindrome' -n 64 --temp 0.7 --backend metal
+./formers-cli --models test/mamba3/models -m test/mamba3/models/mamba3_siso_187m.nimq --config test/mamba3/models/mamba3-siso-187m/config.json --tokenizer test/mamba3/models/mamba3-siso-187m --lora test/mamba3/models/runs/mamba3-siso-187m-gated/lora.bin -p 'Write a Python function to check if a string is a palindrome' -n 64 --temp 0.7 --backend metal
 
 # Mamba-3 1.5B + gated LoRA
-other/formers.n/formers-cli --models test/mamba3/models -m test/mamba3/models/mamba3_siso_1.5b.nimq --config test/mamba3/models/mamba3-siso-1.5b/config.json --tokenizer test/mamba3/models/mamba3-siso-1.5b --lora test/mamba3/models/runs/mamba3-siso-1.5b-gated/lora-g1.bin -p 'Write a Python function to check if a string is a palindrome' -n 64 --temp 0.7 --backend metal
+./formers-cli --models test/mamba3/models -m test/mamba3/models/mamba3_siso_1.5b.nimq --config test/mamba3/models/mamba3-siso-1.5b/config.json --tokenizer test/mamba3/models/mamba3-siso-1.5b --lora test/mamba3/models/runs/mamba3-siso-1.5b-gated/lora-g1.bin -p 'Write a Python function to check if a string is a palindrome' -n 64 --temp 0.7 --backend metal
 
 # Inspect detection without loading weights or generating
-other/formers.n/formers-cli --models test/mamba3/models -m test/mamba3/models/mamba3_siso_187m.nimq --config test/mamba3/models/mamba3-siso-187m/config.json --tokenizer test/mamba3/models/mamba3-siso-187m --lora test/mamba3/models/runs/mamba3-siso-187m-gated/lora.bin --detect-only
+./formers-cli --models test/mamba3/models -m test/mamba3/models/mamba3_siso_187m.nimq --config test/mamba3/models/mamba3-siso-187m/config.json --tokenizer test/mamba3/models/mamba3-siso-187m --lora test/mamba3/models/runs/mamba3-siso-187m-gated/lora.bin --detect-only
 
 # Run a base model without its LoRA
-other/formers.n/formers-cli --models test/mamba3/models -m test/mamba3/models/mamba3_siso_187m.nimq --config test/mamba3/models/mamba3-siso-187m/config.json --tokenizer test/mamba3/models/mamba3-siso-187m --no-lora -p 'Write a Python function to check if a string is a palindrome' -n 64 --temp 0.7 --backend metal
-other/formers.n/formers-cli --models <dir> --detect-only
+./formers-cli --models test/mamba3/models -m test/mamba3/models/mamba3_siso_187m.nimq --config test/mamba3/models/mamba3-siso-187m/config.json --tokenizer test/mamba3/models/mamba3-siso-187m --no-lora -p 'Write a Python function to check if a string is a palindrome' -n 64 --temp 0.7 --backend metal
+./formers-cli --models <dir> --detect-only
 ```
 
 ### Chat (like `llama-cli -cnv`)
 
 ```bash
-other/formers.n/formers-cli --models test/deepseek-inference/models -cnv
-other/formers.n/formers-cli --models test/codestral/models -cnv -p "You are a coding assistant"
+./formers-cli --models test/deepseek-inference/models -cnv
+./formers-cli --models test/codestral/models -cnv -p "You are a coding assistant"
 ```
 
 ```
@@ -288,7 +316,7 @@ the resident prefill state.
 On Vulkan, `firlift --run` records the native Codestral batch widths and SSD
 pipeline with the actual prompt. A new lift writes the graph and config only.
 The FIR runner reopens the original `.nimq` and LoRA, merges LoRA on the GPU,
-and replays the recorded batches. See [Codestral on Vulkan](../../docs/fir-script-lift.md#codestral-on-vulkan).
+and replays the recorded batches. See [Codestral on Vulkan](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/docs/fir-script-lift.md#codestral-on-vulkan).
 
 Mamba-3 chat feeds each turn through the prefill scheduler of `test/mamba3`: every token
 but the last in chunks of 128, 32 and 8 tokens, the fewer than 8 left over as decode steps,
@@ -298,7 +326,7 @@ before the `> ` prompt, the prompt-eval and eval speeds printed for the turns co
 kernel setup/JIT, and `--no-warmup` skips it (the first turn then pays the JIT).
 `BYBY_CHAT_PREFILL=0` feeds every token as a decode step instead. The scheduler's own
 variables (`BYBY_UBATCH`, `BYBY_PREFILL_CB_MS`, `BYBY_PREFILL_LAYERS_PER_CB`) are described
-in [`test/mamba3/README.md`](../../test/mamba3/README.md).
+in [`test/mamba3/README.md`](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/test/mamba3/README.md).
 
 ### Logs
 
@@ -359,7 +387,7 @@ on Apple Silicon.
 - Llama chat: no `/reset` or context shifting when full.
 - Mamba-2 sizes come from the config. Kernel defaults come from
   `infer_lora.configureInferenceDefaults`. End-to-end Codestral 7B results are
-  recorded in the [Codestral benchmark](../../test/codestral/benchmark.md).
+  recorded in the [Codestral benchmark](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/test/codestral/benchmark.md).
 
 ## Graph models through FIR
 
@@ -368,14 +396,14 @@ A directory whose `model.fir` declares `runtime graph` runs directly from its
 no model-specific code in formers.n. `models/gpt2-125m` is a complete example.
 
 ```sh
-make formers-cli
-other/formers.n/formers-cli --fir-check models/gpt2-125m/model.fir
-other/formers.n/formers-cli --models models/gpt2-125m \
+make
+./formers-cli --fir-check models/gpt2-125m/model.fir
+./formers-cli --models models/gpt2-125m \
   --fir models/gpt2-125m/model.fir --raw -p "Hello, my name is" -n 32 --temp 0 --backend cpu
 # GPU check outside the sandbox (or use --backend vulkan)
-other/formers.n/formers-cli --models models/gpt2-125m \
+./formers-cli --models models/gpt2-125m \
   --fir models/gpt2-125m/model.fir --raw -p "Hello, my name is" -n 32 --temp 0 --backend metal
-make formers-fir-test
+make fir-test
 python3 models/gpt2-125m/check_hf.py --backend cpu
 ```
 
@@ -404,7 +432,7 @@ compute subgroups are 32 wide (NVIDIA), a shared-memory sum elsewhere. It needs 
 and the Q4 group size divisible by 8. `BYBY_FIR_Q4_GEMV_ROWS` (1, 2, 4; default 2)
 sets the output rows per subgroup and `BYBY_FIR_Q4_GEMV_REDUCE` (auto, subgroup,
 shared) the sum; `BYBY_FIR_Q4_COOP_VERBOSE=1` prints the choices once per kernel.
-After updating the repository and submodules, `make formers-cli` rebuilds both
+After updating the repository and submodules, `make` rebuilds both
 tools. The AOT CLI contains its own VM opcode validator and JIT, and the build
 checks a tiny Tensor Core FIR fixture before installing the CLI. Run the lifted
 graph with `BYBY_FIR_Q4_BACKEND=micro`.
@@ -413,5 +441,5 @@ Without `--fir`, the model directory's `model.fir` is used. This is one-shot
 completion (`-cnv` chat uses the model's chat template); partial offload, unsupported config variants and context overflow
 are rejected. On Intel Iris Plus 640, chat decode runs at 8.57 tok/s (Metal) and 11.40 tok/s (Vulkan) with Q4,
 10.78 / 8.54 tok/s with `--fir-f32`; see
-[`models/gpt2-125m/benchmark.md`](../../models/gpt2-125m/benchmark.md). The fp32 path matches offline Hugging Face on all 32 greedy
+[`models/gpt2-125m/benchmark.md`](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/models/gpt2-125m/benchmark.md). The fp32 path matches offline Hugging Face on all 32 greedy
 tokens.

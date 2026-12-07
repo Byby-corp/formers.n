@@ -273,16 +273,18 @@ else:
     print "FAIL fmCheckRun: " & $okAll & " " & $okPart & " " & $okGraph
     inc failures
 
-# 14. Real checkpoints, headers only (skipped when not downloaded)
-if fileExists("test/deepseek-inference/models/model.nimq") and fileExists("test/deepseek-inference/models/config.json"):
-    det = fmDetect(tOpts("test/deepseek-inference/models"))
+# 14. Real checkpoints, headers only (skipped when not downloaded).
+# FORMERS_MODELS_ROOT points at a directory holding test/<model>/models (default: here).
+let modelsRoot = getEnv("FORMERS_MODELS_ROOT", ".")
+if fileExists(modelsRoot / "test/deepseek-inference/models/model.nimq") and fileExists(modelsRoot / "test/deepseek-inference/models/config.json"):
+    det = fmDetect(tOpts(modelsRoot / "test/deepseek-inference/models"))
     if not tCheck("real deepseek-coder-6.7b", det, faLlama, true):
         inc failures
 else:
     print "SKIP real deepseek: test/deepseek-inference/models not downloaded"
-if fileExists("test/codestral/models/codestral_mamba_only.nimq") and fileExists("test/codestral/models/hf/config.json"):
-    det = fmDetect(tOpts("test/codestral/models"))
-    if fileExists("test/codestral/models/jamba_parallel_lora.bin"):
+if fileExists(modelsRoot / "test/codestral/models/codestral_mamba_only.nimq") and fileExists(modelsRoot / "test/codestral/models/hf/config.json"):
+    det = fmDetect(tOpts(modelsRoot / "test/codestral/models"))
+    if fileExists(modelsRoot / "test/codestral/models/jamba_parallel_lora.bin"):
         if not tCheck("real codestral + jamba_parallel_lora.bin", det, faMamba2LinearPP, true):
             inc failures
     elif not tCheck("real codestral base", det, faMamba2, true):

@@ -1,5 +1,5 @@
 ## Regression: Q4 GEMV lift selection follows backend policy and labels generated fallbacks.
-## nim c -r --path:vendor/bybylang other/formers.n/firlift/test_q4_selection.nim
+##   make fir-lift-test
 import std/[os, strutils, tables]
 import ./firlift
 import ./sessionlift

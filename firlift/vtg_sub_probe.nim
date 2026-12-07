@@ -4,7 +4,7 @@ import std/[os, strutils]
 import vendor/bybylang/gpubackend as byby
 import session_vm
 import session_vm_dispatch
-import ../../../test/codestral/od_core
+import od_core
 
 proc probe(be: byby.GpuBackend; sub, nVirt, ntg: int): bool =
   var body: VmProgram

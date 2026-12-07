@@ -1,0 +1,16 @@
+# Build outputs
+/build/
+/build-arm64/
+/formers-cli
+/formers-cli_arm64
+/nimcache/
+/bin/
+/firlift/firlift
+/firlift/builder_test
+/firlift/test_fuse
+/firlift/test_library
+/firlift/test_session_gpu
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store

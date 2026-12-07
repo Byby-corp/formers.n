@@ -197,7 +197,7 @@ function checkShape(model: FirProgram, registry: FirRegistry, bindings: FirBindi
         rejected = e.msg.contains("shape mismatch")
     doAssert rejected, "invalid micro buffer shape was accepted"
 
-let model = firParse("models/mamba3-1.5b/model.fir")
+let model = firParse(getEnv("NIMFORMERS_DIR", ".") / "models" / "mamba3-1.5b" / "model.fir")
 let registry = firDefaultRegistry()
 let largeBindings = firMambaBindings(model)
 firValidate(model, registry, largeBindings)

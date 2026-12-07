@@ -1,5 +1,5 @@
 ## Regression: hidden-sized cos/sin uploads are not token embeddings.
-## nim c -r --path:vendor/bybylang other/formers.n/firlift/test_rope_uploads.nim
+##   make fir-lift-test
 import ./firlift
 import ./steps
 

@@ -62,7 +62,7 @@ if args.len < 1:
     print "usage: make_tiny_llama <out-dir> [tokenizer-dir]"
     quit(2)
 outDir = args[0]
-tokDir = if args.len > 1: args[1] else: "test/deepseek-inference/models"
+tokDir = if args.len > 1: args[1] else: getEnv("FORMERS_MODELS_ROOT", ".") / "test/deepseek-inference/models"
 tokCfg = parseFile(tokDir / "tokenizer.json")
 vocab = 0
 for _, id in tokCfg["model"]["vocab"].pairs:

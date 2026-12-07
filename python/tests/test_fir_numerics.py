@@ -23,11 +23,12 @@ from unittest import mock
 from pathlib import Path
 
 from formers import fir
+from formers.framework import framework_root
 from formers.fir.examples import gpt2, llama, mamba
 
 
 TOLERANCE = 1e-4
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = framework_root()
 HAND_GPT2 = ROOT / "models" / "gpt2-125m" / "model.fir"
 SEQUENCES = ([1, 5, 2, 7], [3, 3, 0, 6])
 

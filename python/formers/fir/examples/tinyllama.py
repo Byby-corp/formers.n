@@ -7,9 +7,10 @@ from .. import nn
 from ..emitter import export
 from ..tensor import TensorSpec, arange, rotary_embedding, scaled_dot_product_attention
 from ..tracer import trace
+from ...framework import framework_root
 
 
-ROOT = Path(__file__).resolve().parents[6]
+ROOT = framework_root()
 CONFIG_PATH = ROOT / "models" / "tinyllama" / "config.json"
 CONFIG = json.loads(CONFIG_PATH.read_text())
 INPUTS = (TensorSpec((1, 1), "token"), TensorSpec((1, 1), "position"))

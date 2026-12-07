@@ -1,7 +1,7 @@
 ## Selection of the replayed units on synthetic traces: the state clear that the lifted graph leaves
 ## to its initial contents, and the single-token units that the decode step covers.
 ##
-##   nim c --path:vendor/bybylang -o:other/formers.n/build/test_steps other/formers.n/firlift/test_steps.nim
+##   make fir-lift-test
 import std/[os, strutils, tables]
 import ./firlift
 import ./steps

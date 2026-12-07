@@ -5,10 +5,16 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from formers.fir.examples import tinyllama
+from formers.framework import framework_root
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = framework_root()
 SAFETENSORS = ROOT / "models" / "tinyllama" / "model.safetensors"
+# The TinyLlama checkpoint and config are downloaded assets (`make download-models`
+# in the framework), not part of the installed package.
+if not (ROOT / "models" / "tinyllama" / "config.json").is_file() or not SAFETENSORS.is_file():
+    raise unittest.SkipTest("TinyLlama model files are not present under " + str(ROOT / "models" / "tinyllama"))
+
+from formers.fir.examples import tinyllama  # noqa: E402
 
 
 def checkpoint_names():

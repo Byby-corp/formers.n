@@ -31,7 +31,7 @@ from tests.test_fir_numerics import GPT2Decoder, LlamaDecoder, SEQUENCES, checkp
 
 TOLERANCE = 1e-4
 INPUTS = (fir.TensorSpec((1, 1), "token"), fir.TensorSpec((1, 1), "position"))
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def close(test, got, want, tol=1e-6):

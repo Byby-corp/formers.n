@@ -310,7 +310,7 @@ function selectionTest()
     let multi = selectStep(parseTrace(synthetic), 1)
     doAssert multi.sessionCount == 2 and multi.dispatches == 2 and multi.firstSession == 2
     echo "PASS marker-free repeating unit spans two sessions"
-    let path = getEnv("FIRLIFT_REAL_TRACE", "/private/tmp/claude-501/-Volumes-Data-Laptrinh-App-nimformers-framework/dda4b68f-9037-40a7-8307-40dea514d13a/scratchpad/cs2.fprobe")
+    let path = getEnv("FIRLIFT_REAL_TRACE", "cs2.fprobe")
     if not fileExists(path):
         echo "SKIP real trace selection (cs2.fprobe absent)"
         return
@@ -323,7 +323,7 @@ function selectionTest()
 
 function tokenizerContract(root: string)
     doAssert fmParseOptions(@["--models", ".", "--add-special-tokens"]).addSpecialTokens
-    let path = "test/codestral/models/hf"
+    let path = getEnv("FORMERS_MODELS_ROOT", ".") / "test/codestral/models/hf"
     if not fileExists(path / "tokenizer.model"):
         echo "SKIP baseline tokenizer comparison (local assets absent)"
         return
