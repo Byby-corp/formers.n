@@ -40,7 +40,7 @@ fi
 make -C "$src" build test FORMERS_NO_ARM64=1 NIMFORMERS_DIR="$NIMFORMERS_DIR"
 mkdir -p "$native/bin" "$native/examples"
 cp "$src/formers-cli" "$src/firlift/firlift" "$native/bin/"
-cp "$src/tests/fixtures/q4_tensor_core_micro/model.fir" "$native/examples/"
+cp "$src/tests/fixtures/q4_tensor_core_micro/"{model.fir,config.json} "$native/examples/"
 cp "$src/LICENSE" "$src/README.md" "$src/BUILD.txt" "$native/"
 cp "$NIMFORMERS_DIR/LICENSE" "$native/LICENSE-nimformers"
 cp "$NIMFORMERS_DIR/vendor/bybylang/LICENSE" "$native/LICENSE-BybyLang"
