@@ -54,14 +54,14 @@ proc compactTraceData(model: var string; tracePath, outDir: string) =
     rebuilt.add line
   model = rebuilt & "\n"
 
-proc usage() =
+proc usage(exitCode = 2) =
   echo "usage: firlift (--trace FILE | --run COMMAND...) --config FILE --out DIR [--weights CHECKPOINT]... [--slice A:B | --step N] [--context TOKENS] [--name NAME] [--embedding TENSOR] [--report] [--coverage] [--fuse] [--grid-tg N | --dynamic-grid-tg N] [--core-idiom [--q4]]"
   echo "  --run COMMAND...: record the command's trace in memory through pipes (no .fprobe or .data file); must be last"
   echo "  Mamba-2/Codestral: record with the original .nimq as the first --weights; output is model.fir and config.json only"
   echo "  --slice A:B: zero-based complete session range, B exclusive"
   echo "  --step N: zero-based occurrence of the automatically detected repeating unit"
   echo "  --context TOKENS: cap the lifted graph's KV buffers and position kernels (also writes config.json)"
-  quit(2)
+  quit(exitCode)
 
 proc main() =
   var tracePath, configPath, outDir, name = ""
@@ -82,6 +82,7 @@ proc main() =
   var i = 0
   while i < args.len:
     case args[i]
+    of "-h", "--help": usage(0)
     of "--weights", "--slice", "--step", "--embedding", "--context":
       let flag = args[i]
       inc i

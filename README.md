@@ -23,22 +23,40 @@ runtime and tokenizer/generation implementation. It supports the official 187M a
 1.5B SISO dimensions, one-shot generation and `-cnv` chat (chat template from the model
 directory, same loop as the FIR graph models).
 
+## Prebuilt tools
+
+[GitHub Releases](https://github.com/byby-corp/formers.n/releases/latest) provides
+archives for Linux x86-64, macOS Intel and macOS Apple Silicon, Nimble sources
+and `SHA256SUMS`. Extract a native archive and add its `bin` directory to `PATH`.
+It contains `formers-cli` and `firlift`. Model weights are separate.
+
+```sh
+formers-cli --fir-check examples/model.fir
+docker run --rm ghcr.io/byby-corp/formers.n:0.1.0 --help
+docker run --rm --entrypoint firlift ghcr.io/byby-corp/formers.n:0.1.0 --help
+```
+
+CI checks FIR validation and model detection on each platform.
+To publish a new version, update `version` in `formers_n.nimble` and the numeric
+`run-name` in `.github/workflows/release.yml` together. A successful build on
+`main` publishes each version once to Releases and GitHub Packages.
+
 ## Install
 
 formers.n is a Nimble package. Installing it also installs the
-[nimformers-framework](https://github.com/bobbyshop-vui/nimformers-framework)
+[nimformers-framework](https://github.com/byby-corp/nimformers-framework)
 package (a Nimble dependency), and the sources import it exactly as an
 application would after `nimble install nimformers`:
 
 ```sh
-nimble install https://github.com/bobbyshop-vui/formers.n@#head
+nimble install https://github.com/byby-corp/formers.n@#head
 formers-cli --models <dir> --detect-only      # installed into ~/.nimble/bin
 ```
 
 From a checkout:
 
 ```sh
-git clone https://github.com/bobbyshop-vui/formers.n
+git clone https://github.com/byby-corp/formers.n
 cd formers.n
 nimble install          # installs nimformers, builds formers-cli and firlift
 # or, to build in place:
@@ -57,15 +75,15 @@ Tests that read downloaded models take their root from `FORMERS_MODELS_ROOT`
 `--fir <file.fir>` makes the Mamba-3 resident path take its micro-kernel programs from a
 FIR file (`models/mamba3-1.5b/model.fir`) through a registry, instead of the built-in
 builders; output is identical. `--fir-check <file.fir>` resolves every kernel name and
-builds every micro program without loading weights. Details: [`docs/fir.md`](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/docs/fir.md)
-and [`models/FIR.md`](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/models/FIR.md). Tests: `make fir-test`.
+builds every micro program without loading weights. Details: [`docs/fir.md`](https://github.com/byby-corp/nimformers-framework/blob/main/docs/en/fir.md)
+and [`models/FIR.md`](https://github.com/byby-corp/nimformers-framework/blob/main/models/FIR.md). Tests: `make fir-test`.
 
 `make` builds the runner and `firlift/firlift`.
 `make firlift` rebuilds the lifter. `firlift --run` records a native run in memory
 and lifts the selected operations to `model.fir`. The resulting graph can use
-native session calls and raw VM programs. See [FIR from a core trace](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/docs/fir-script-lift.md).
+native session calls and raw VM programs. See [FIR from a core trace](https://github.com/byby-corp/nimformers-framework/blob/main/docs/en/fir-script-lift.md).
 
-[Codestral FIR on Vulkan](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/docs/fir-script-lift.md#codestral-on-vulkan)
+[Codestral FIR on Vulkan](https://github.com/byby-corp/nimformers-framework/blob/main/docs/en/fir-script-lift.md#codestral-on-vulkan)
 records a single prompt with merged LoRA. Replay opens the original `.nimq`
 and adapter, merges LoRA at startup and uses the graph's recorded prefill widths.
 Pass the lifted `model.fir` with `--fir`, its `config.json` with `--config`,
@@ -215,9 +233,9 @@ overwrote it).
 
 ## Benchmarks
 
-Intel Iris Plus 640 and Tesla T4 results per model: [DeepSeek Coder](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/test/deepseek-inference/benchmark.md) ·
-[Codestral Mamba](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/test/codestral/benchmark.md) · [Mamba-3](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/test/mamba3/benchmark.md) ·
-[GPT-2 125M via FIR](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/models/gpt2-125m/benchmark.md) · [TinyLlama](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/models/tinyllama/benchmark.md)
+Intel Iris Plus 640 and Tesla T4 results per model: [DeepSeek Coder](https://github.com/byby-corp/nimformers-framework/blob/main/test/deepseek-inference/benchmark.md) ·
+[Codestral Mamba](https://github.com/byby-corp/nimformers-framework/blob/main/test/codestral/benchmark.md) · [Mamba-3](https://github.com/byby-corp/nimformers-framework/blob/main/test/mamba3/benchmark.md) ·
+[GPT-2 125M via FIR](https://github.com/byby-corp/nimformers-framework/blob/main/models/gpt2-125m/benchmark.md) · [TinyLlama](https://github.com/byby-corp/nimformers-framework/blob/main/models/tinyllama/benchmark.md)
 
 ## Usage
 
@@ -316,7 +334,7 @@ the resident prefill state.
 On Vulkan, `firlift --run` records the native Codestral batch widths and SSD
 pipeline with the actual prompt. A new lift writes the graph and config only.
 The FIR runner reopens the original `.nimq` and LoRA, merges LoRA on the GPU,
-and replays the recorded batches. See [Codestral on Vulkan](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/docs/fir-script-lift.md#codestral-on-vulkan).
+and replays the recorded batches. See [Codestral on Vulkan](https://github.com/byby-corp/nimformers-framework/blob/main/docs/en/fir-script-lift.md#codestral-on-vulkan).
 
 Mamba-3 chat feeds each turn through the prefill scheduler of `test/mamba3`: every token
 but the last in chunks of 128, 32 and 8 tokens, the fewer than 8 left over as decode steps,
@@ -326,7 +344,7 @@ before the `> ` prompt, the prompt-eval and eval speeds printed for the turns co
 kernel setup/JIT, and `--no-warmup` skips it (the first turn then pays the JIT).
 `BYBY_CHAT_PREFILL=0` feeds every token as a decode step instead. The scheduler's own
 variables (`BYBY_UBATCH`, `BYBY_PREFILL_CB_MS`, `BYBY_PREFILL_LAYERS_PER_CB`) are described
-in [`test/mamba3/README.md`](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/test/mamba3/README.md).
+in [`test/mamba3/README.md`](https://github.com/byby-corp/nimformers-framework/blob/main/test/mamba3/README.md).
 
 ### Logs
 
@@ -387,7 +405,7 @@ on Apple Silicon.
 - Llama chat: no `/reset` or context shifting when full.
 - Mamba-2 sizes come from the config. Kernel defaults come from
   `infer_lora.configureInferenceDefaults`. End-to-end Codestral 7B results are
-  recorded in the [Codestral benchmark](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/test/codestral/benchmark.md).
+  recorded in the [Codestral benchmark](https://github.com/byby-corp/nimformers-framework/blob/main/test/codestral/benchmark.md).
 
 ## Graph models through FIR
 
@@ -441,5 +459,5 @@ Without `--fir`, the model directory's `model.fir` is used. This is one-shot
 completion (`-cnv` chat uses the model's chat template); partial offload, unsupported config variants and context overflow
 are rejected. On Intel Iris Plus 640, chat decode runs at 8.57 tok/s (Metal) and 11.40 tok/s (Vulkan) with Q4,
 10.78 / 8.54 tok/s with `--fir-f32`; see
-[`models/gpt2-125m/benchmark.md`](https://github.com/bobbyshop-vui/nimformers-framework/blob/main/models/gpt2-125m/benchmark.md). The fp32 path matches offline Hugging Face on all 32 greedy
+[`models/gpt2-125m/benchmark.md`](https://github.com/byby-corp/nimformers-framework/blob/main/models/gpt2-125m/benchmark.md). The fp32 path matches offline Hugging Face on all 32 greedy
 tokens.

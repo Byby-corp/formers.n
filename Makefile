@@ -16,7 +16,7 @@ ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 
 NIMFORMERS_DIR ?= $(lastword $(shell nimble path nimformers 2>/dev/null))
 ifeq ($(strip $(NIMFORMERS_DIR)),)
-$(error nimformers is not installed. Run: nimble install, or nimble install https://github.com/bobbyshop-vui/nimformers-framework@#head)
+$(error nimformers is not installed. Run: nimble install, or nimble install https://github.com/byby-corp/nimformers-framework@#head)
 endif
 NF := $(abspath $(NIMFORMERS_DIR))
 export NIMFORMERS_DIR := $(NF)

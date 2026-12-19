@@ -1,7 +1,7 @@
 # formers.n: llama.cpp-style inference CLI and FIR lifter written in BybyLang
 # on top of the nimformers framework.
 #
-#   nimble install https://github.com/bobbyshop-vui/formers.n@#head
+#   nimble install https://github.com/byby-corp/formers.n@#head
 #
 # installs the nimformers-framework package first (it is a Nimble dependency),
 # then builds formers-cli and firlift against that installed package.
@@ -10,7 +10,7 @@ author        = "Nimformers contributors"
 description   = "formers-cli and the FIR lifter, built on the nimformers framework"
 license       = "MIT"
 requires "nim >= 2.0.0"
-requires "https://github.com/bobbyshop-vui/nimformers-framework#head"
+requires "https://github.com/byby-corp/nimformers-framework#head"
 
 # Allowlist: sources and the Python package. The executables are built by the
 # "after install" hook (the framework dependency is only installed by then) and
