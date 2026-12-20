@@ -1,4 +1,4 @@
-"""FIR text/graph checks against docs/fir.md and docs/fir-script.md.
+"""FIR text/graph checks against docs/vi/fir.md and docs/vi/fir-script.md.
 
 Emitted files are checked for grammar, assembled by ``formers-cli --fir-check``
 when the CLI is built, and executed by the Python VM on random synthetic

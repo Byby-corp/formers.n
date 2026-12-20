@@ -568,7 +568,7 @@ class FromTorchTests(unittest.TestCase):
 
 class CoverageDocumentTests(unittest.TestCase):
     def test_coverage_document_matches_the_table(self):
-        path = ROOT / "docs" / "fir-script-coverage.md"
+        path = ROOT / "docs" / "en" / "fir-script-coverage.md"
         text = path.read_text(encoding="utf-8")
         self.assertIn(coverage_table.markdown_summary(), text)
         for surface in coverage_table.surfaces():

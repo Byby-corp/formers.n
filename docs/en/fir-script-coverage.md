@@ -3,9 +3,9 @@
 This document lists every PyTorch surface an inference model uses and the state of
 `formers.fir` (the stdlib tracer described in [fir-script.md](fir-script.md)) for
 each item. The same content is available as data in
-`other/formers.n/python/formers/fir/coverage_table.py` (`COVERAGE`, `summary()`,
+`python/formers/fir/coverage_table.py` (`COVERAGE`, `summary()`,
 `items(surface, status)`); the summary and coverage tables below are generated
-from it with `python3 -m formers.fir.coverage_table docs/fir-script-coverage.md`,
+from it with `python3 -m formers.fir.coverage_table docs/en/fir-script-coverage.md`,
 and a unit test checks that they match.
 
 Reference lists: the Core ATen IR table of PyTorch 2.8 (`torch.compiler_ir`), the

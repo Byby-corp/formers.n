@@ -690,7 +690,7 @@ def _cell(text):
 
 
 def markdown_summary():
-    """The status and per-surface count tables and the from_torch line of docs/fir-script-coverage.md."""
+    """The status and per-surface count tables and the from_torch line of docs/en/fir-script-coverage.md."""
     s = summary()
     lines = ["| Status | Items |", "| --- | --- |"]
     lines += ["| %s | %d |" % (k, s["by_status"][k]) for k in STATUSES]
@@ -706,7 +706,7 @@ def markdown_summary():
 
 
 def markdown_table(surface):
-    """The ``### <surface title>`` section of docs/fir-script-coverage.md."""
+    """The ``### <surface title>`` section of docs/en/fir-script-coverage.md."""
     title = dict(SURFACES)[surface]
     lines = ["### " + title, "", "| Item | Status | Lowering | Blocker / limit | from_torch |",
              "| --- | --- | --- | --- | --- |"]
@@ -734,5 +734,5 @@ def write_markdown(path):
 if __name__ == "__main__":
     import sys
     if len(sys.argv) != 2:
-        raise SystemExit("usage: python3 -m formers.fir.coverage_table docs/fir-script-coverage.md")
+        raise SystemExit("usage: python3 -m formers.fir.coverage_table docs/en/fir-script-coverage.md")
     write_markdown(sys.argv[1])

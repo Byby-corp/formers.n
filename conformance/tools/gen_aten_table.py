@@ -1,10 +1,10 @@
 """Build the full ATen op table from PyTorch's native_functions.yaml and cross-check it with formers.fir.
 
 Usage (system python3 is enough; no torch needed):
-    PYTHONPATH=other/formers.n/python python3 other/formers.n/conformance/tools/gen_aten_table.py \
+    python3 conformance/tools/gen_aten_table.py \
         --yaml /tmp/pytorch-src/aten/src/ATen/native/native_functions.yaml \
-        --out other/formers.n/conformance/aten_ops.json \
-        --doc docs/fir-script-aten-coverage.md
+        --out conformance/aten_ops.json \
+        --doc docs/en/fir-script-aten-coverage.md
 
 Every entry of the yaml (one `- func:` per overload) is classified:
   covered_by_functional  out=/inplace variants: the traced graph is functional, so the base op decides
