@@ -1,5 +1,7 @@
 # formers.n
 
+Documentation: [English](docs/en/README.md) · [Tiếng Việt](docs/vi/README.md).
+
 A llama.cpp-style inference framework written in **BybyLang** (`.bybylang`, compiled ahead
 of time to Nim) on top of nimformers. One command, `formers-cli`, detects the model in
 `--models` and runs DeepSeek/Llama, Codestral (Mamba-2), Mamba-3 SISO, or any self-contained FIR graph model (`model.fir` with `runtime graph`), with optional
@@ -75,8 +77,10 @@ Tests that read downloaded models take their root from `FORMERS_MODELS_ROOT`
 `--fir <file.fir>` makes the Mamba-3 resident path take its micro-kernel programs from a
 FIR file (`models/mamba3-1.5b/model.fir`) through a registry, instead of the built-in
 builders; output is identical. `--fir-check <file.fir>` resolves every kernel name and
-builds every micro program without loading weights. Details: [`docs/fir.md`](https://github.com/byby-corp/nimformers-framework/blob/main/docs/en/fir.md)
-and [`models/FIR.md`](https://github.com/byby-corp/nimformers-framework/blob/main/models/FIR.md). Tests: `make fir-test`.
+builds every micro program without loading weights. Manual FIR and Python API:
+[`docs/en/fir.md`](docs/en/fir.md) and [`docs/en/fir-script.md`](docs/en/fir-script.md)
+([bản tiếng Việt](docs/vi/fir.md), [Python FIR API tiếng Việt](docs/vi/fir-script.md)).
+Tests: `make fir-test`.
 
 `make` builds the runner and `firlift/firlift`.
 `make firlift` rebuilds the lifter. `firlift --run` records a native run in memory
